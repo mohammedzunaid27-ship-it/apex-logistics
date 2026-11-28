@@ -10,7 +10,6 @@ import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import { RevealObserver } from '@/components/RevealObserver'
 import { Backdrop } from '@/components/Backdrop'
-import { IntroImpact } from '@/components/intro/IntroImpact'
 
 // Big Shoulders: a condensed industrial grotesque cut from Chicago's
 // steel-town signage. Familjen Grotesk for reading, Martian Mono for specs.
@@ -102,9 +101,12 @@ export const metadata: Metadata = {
 }
 
 // Runs before first paint: marks JS as available and decides whether the
-// intro plays (once per browser session) so the overlay never flashes.
-// Search engine crawlers and AI assistants skip it and render the page straight away.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!/bot|crawl|spider|slurp|mediapartners|chatgpt|claude|perplexity|gemini/i.test(navigator.userAgent)&&!sessionStorage.getItem('apex-intro-seen')){d.classList.add('intro-play');window.__introFailsafe=setTimeout(function(){d.classList.remove('intro-play')},7000)}}catch(e){}})();`
+// intro plays, so the overlay never flashes. It plays once per browser session,
+// only when the visit starts on the homepage, and only on screens 1024px and
+// wider: on phones it cost about 20 points of Lighthouse performance, and
+// visitors arriving from search on a product or guide page go straight to it.
+// Search engine crawlers and AI assistants always skip it.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(location.pathname==='/'&&window.matchMedia('(min-width: 1024px)').matches&&!/bot|crawl|spider|slurp|mediapartners|chatgpt|claude|perplexity|gemini/i.test(navigator.userAgent)&&!sessionStorage.getItem('apex-intro-seen')){d.classList.add('intro-play');window.__introFailsafe=setTimeout(function(){d.classList.remove('intro-play')},7000)}}catch(e){}})();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -121,7 +123,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link label">
           Skip to content
         </a>
-        <IntroImpact />
         <div className="relative min-h-screen">
           <Backdrop />
           <Navbar />

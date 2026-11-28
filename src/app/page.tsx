@@ -4,6 +4,7 @@ import { faqs, industries, process, products, reasons, services } from '@/lib/co
 import { primaryPhone, site, whatsappLink } from '@/lib/site'
 import { faqSchema, localBusinessSchema } from '@/lib/schema'
 import { JsonLd } from '@/components/JsonLd'
+import { IntroImpact } from '@/components/intro/IntroImpact'
 import { SteelPhoto } from '@/components/SteelPhoto'
 import { ArrowRight, PhoneIcon, ServiceIcon, WhatsAppIcon } from '@/components/Icons'
 import { Container, Faq, ProductRows, QuoteBand, SectionHead } from '@/components/ui'
@@ -40,6 +41,8 @@ const rangeWords = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven
 export default function HomePage() {
   return (
     <>
+      {/* The intro lives on the homepage only, so other pages don't ship its code */}
+      <IntroImpact />
       <JsonLd data={[localBusinessSchema(), faqSchema(faqs)]} />
 
       {/* ── Hero ── */}
