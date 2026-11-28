@@ -21,6 +21,7 @@ export function organizationSchema() {
     logo: absoluteUrl('/logo.png'),
     email: site.email,
     telephone: site.phones.map((p) => p.tel),
+    ...(site.profiles.length ? { sameAs: site.profiles } : {}),
     contactPoint: site.phones.map((p) => ({
       '@type': 'ContactPoint',
       telephone: p.tel,
@@ -59,15 +60,25 @@ export function localBusinessSchema() {
     parentOrganization: { '@id': orgId },
     address: {
       '@type': 'PostalAddress',
+      ...(site.address.street ? { streetAddress: site.address.street } : {}),
       addressLocality: site.address.locality,
       addressRegion: site.address.region,
+      ...(site.address.postalCode ? { postalCode: site.address.postalCode } : {}),
       addressCountry: site.address.country,
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: site.geo.latitude,
-      longitude: site.geo.longitude,
-    },
+    ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude } } : {}),
+    ...(site.mapUrl ? { hasMap: site.mapUrl } : {}),
+    ...(site.hours.length
+      ? {
+          openingHoursSpecification: site.hours.map((h) => ({
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: h.days,
+            opens: h.opens,
+            closes: h.closes,
+          })),
+        }
+      : {}),
+    ...(site.profiles.length ? { sameAs: site.profiles } : {}),
     areaServed: [
       { '@type': 'Country', name: site.address.countryName },
       ...site.serviceAreas.map((name) => ({ '@type': 'City', name })),

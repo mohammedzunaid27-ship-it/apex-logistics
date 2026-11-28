@@ -25,13 +25,27 @@ export const site = {
     { display: '071 490 7858', tel: '+27714907858' },
   ],
   whatsapp: { display: '061 545 6126', number: '27615456126' },
+  // Fill in street, postalCode, geo, mapUrl, hours and profiles once confirmed.
+  // Google, ChatGPT, Gemini and the rest match these against the business's
+  // Google Business Profile and directory listings, so they must be identical
+  // everywhere. Anything left empty is simply left out of the structured data;
+  // a guessed address or map pin is worse than none.
   address: {
+    street: '' as string,
     locality: 'Johannesburg',
     region: 'Gauteng',
+    postalCode: '' as string,
     country: 'ZA',
     countryName: 'South Africa',
   },
-  geo: { latitude: -26.2041, longitude: 28.0473 },
+  geo: undefined as { latitude: number; longitude: number } | undefined,
+  // Google Maps link to the business, once the Business Profile is live
+  mapUrl: '' as string,
+  // e.g. { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:30', closes: '16:30' }
+  hours: [] as { days: string[]; opens: string; closes: string }[],
+  // Public profiles of the business: Google Business Profile, Bing Places,
+  // Facebook, LinkedIn, directory listings. Used as schema.org sameAs.
+  profiles: [] as string[],
   // We deliver nationwide; these are the main centres named on the site
   serviceAreas: [
     'Johannesburg',
