@@ -65,6 +65,8 @@ const nextConfig: NextConfig = {
   images: {
     // only the site's own photo folders go through the image optimiser
     localPatterns: [{ pathname: '/stock-cache/**' }, { pathname: '/photos/**' }],
+    // AVIF first (roughly a quarter smaller than WebP), WebP for browsers without it
+    formats: ['image/avif', 'image/webp'],
   },
   async redirects() {
     return [{ source: '/sitemap', destination: '/sitemap.xml', permanent: true }]
