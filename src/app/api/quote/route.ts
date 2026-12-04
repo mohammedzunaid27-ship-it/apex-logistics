@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
+import nodemailer from 'nodemailer'
 import { enquiryTypes, products } from '@/lib/content'
 import { site } from '@/lib/site'
 
-// Quote requests are emailed through Resend when RESEND_API_KEY is set.
-// Without it the route answers 503 and the form hands the visitor a
-// pre-filled WhatsApp message or email instead, so no request is lost.
+// Quote requests are emailed to sales@ through the business's own xneelo
+// mailbox when SMTP_PASS (the sales@ mailbox password) is set in Vercel.
+// Without it, or if sending fails, the route answers 503/502 and the form hands
+// the visitor a pre-filled WhatsApp message or email instead, so no request is
+// lost.
 //
 // Only the site's own form can post here: same-origin JSON, a small body and
 // known fields. Anything that trips the bot checks gets a fake success.
@@ -146,8 +149,8 @@ export async function POST(request: NextRequest) {
     return reply({ ok: false, error: 'That email address does not look right.' }, 400)
   }
 
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) {
+  const pass = process.env.SMTP_PASS
+  if (!pass) {
     return reply({ ok: false, fallback: true }, 503)
   }
 
@@ -158,21 +161,31 @@ export async function POST(request: NextRequest) {
   const text = `${fields.map((k) => `${k}: ${data[k]}`).join('\n')}\n\n${data.message}`
   const subject = `${data.enquiry} enquiry: ${data.name}${data.company ? ` (${data.company})` : ''}`.slice(0, 200)
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: process.env.QUOTE_FROM_EMAIL ?? 'Apex Metals website <onboarding@resend.dev>',
-      to: [process.env.QUOTE_TO_EMAIL ?? site.salesEmail],
-      reply_to: data.email || undefined,
+  // xneelo's server name, not mail.apexmetals.co.za: the website is hosted
+  // elsewhere, so only the server name has a valid certificate
+  const user = process.env.SMTP_USER ?? site.salesEmail
+  const port = Number(process.env.SMTP_PORT ?? 465)
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST ?? 'www61.cpt3.host-h.net',
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
+  })
+
+  try {
+    await transport.sendMail({
+      from: { name: `${site.name} website`, address: user },
+      to: process.env.QUOTE_TO_EMAIL ?? site.salesEmail,
+      replyTo: data.email || undefined,
       subject,
       text,
       html: `<table>${rows}</table><p style="white-space:pre-wrap">${escapeHtml(data.message)}</p>`,
-    }),
-    signal: AbortSignal.timeout(8000),
-  }).catch(() => null)
-
-  if (!res?.ok) {
+    })
+  } catch (err) {
+    console.error('quote email failed:', err instanceof Error ? err.message : err)
     return reply({ ok: false, fallback: true }, 502)
   }
 

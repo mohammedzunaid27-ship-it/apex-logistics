@@ -9,6 +9,8 @@ import { Footer } from '@/components/Footer'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import { RevealObserver } from '@/components/RevealObserver'
+import { ContactTracking } from '@/components/ContactTracking'
+import { Analytics } from '@vercel/analytics/next'
 import { Backdrop } from '@/components/Backdrop'
 
 // Big Shoulders: a condensed industrial grotesque cut from Chicago's
@@ -132,6 +134,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppButton />
         <SmoothScroll />
         <RevealObserver />
+        <ContactTracking />
+        {/* cookie-free visit counts (Vercel Web Analytics) */}
+        <Analytics />
       </body>
     </html>
   )

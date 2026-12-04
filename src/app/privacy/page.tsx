@@ -57,7 +57,8 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Technical data</strong> our hosting provider records when you visit this site, such as your IP
-            address, browser type and the pages requested. We use it to keep the site secure and working.
+            address, browser type and the pages requested. We use it to keep the site secure and working, and to
+            count visits (see Cookies and browser storage).
           </li>
         </ul>
       </>
@@ -90,7 +91,13 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          This website does not use advertising or analytics cookies and does not track you across other sites.
+          This website does not use cookies for advertising or analytics and does not track you across other
+          sites.
+        </p>
+        <p>
+          We count visits with Vercel Web Analytics, which records the page viewed, the site that linked to it, and
+          your country, browser and device type, plus whether you tapped to call, WhatsApp or email us. It sets no
+          cookies, does not identify you, and only gives us totals.
         </p>
         <p>
           It stores one small value in your browser&apos;s session storage to remember that the opening animation
@@ -106,7 +113,7 @@ const sections: LegalSection[] = [
       <>
         <p>We do not sell or rent personal information. We share it only where needed with:</p>
         <ul>
-          <li>service providers who host this website or deliver our email;</li>
+          <li>service providers who host this website, count visits to it, or host our email;</li>
           <li>WhatsApp (Meta), when you choose to contact us on WhatsApp;</li>
           <li>our bank, accountants and auditors, for payments and financial records;</li>
           <li>credit bureaus, if you apply for a trade account;</li>
@@ -121,8 +128,8 @@ const sections: LegalSection[] = [
     title: 'Information stored outside South Africa',
     body: (
       <p>
-        Some of our service providers, including our website host and email provider, store data on servers
-        outside South Africa. We only use providers that are bound by laws or agreements that give a level of
+        Our website host, Vercel, stores data on servers outside South Africa. Our email, including quote requests
+        sent through this website, is hosted by xneelo in South Africa. We only use providers that are bound by laws or agreements that give a level of
         protection similar to POPIA, as section 72 of POPIA requires.
       </p>
     ),
@@ -195,7 +202,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy"
-      updated="8 October 2026"
+      updated="4 December 2026"
       intro={
         <p>
           This policy explains what personal information {site.name} collects, why, and what you can ask us to do

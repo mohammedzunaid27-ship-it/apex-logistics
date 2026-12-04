@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { track } from '@vercel/analytics'
 import { enquiryTypes, products } from '@/lib/content'
 import { site, whatsappLink } from '@/lib/site'
 import { ArrowRight, MailIcon, WhatsAppIcon } from './Icons'
@@ -53,6 +54,7 @@ export function QuoteForm({ initialProduct = '' }: { initialProduct?: string }) 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: reduce ? 'auto' : 'smooth' })
     el.focus({ preventScroll: true })
+    track('Quote form', { result: status === 'sent' ? 'emailed to sales' : 'handed to WhatsApp or email' })
   }, [status])
 
   function update(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
