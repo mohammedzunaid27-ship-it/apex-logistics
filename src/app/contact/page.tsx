@@ -40,7 +40,7 @@ export default function ContactPage() {
                   <li key={p.tel} className="border-b border-line">
                     <a href={`tel:${p.tel}`} className="group flex items-center justify-between gap-4 py-6">
                       <span>
-                        <span className="label block">Phone {i + 1}</span>
+                        <span className="label block">{site.phones.length > 1 ? `Phone ${i + 1}` : 'Phone'}</span>
                         <span className="mt-2 block font-display text-4xl font-extrabold leading-none transition-colors group-hover:text-molten">
                           {p.display}
                         </span>

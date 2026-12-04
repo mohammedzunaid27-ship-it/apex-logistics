@@ -21,10 +21,9 @@ export const site = {
   email: 'info@apexmetals.co.za',
   salesEmail: 'sales@apexmetals.co.za',
   phones: [
-    { display: '061 545 6126', tel: '+27615456126' },
-    { display: '071 490 7858', tel: '+27714907858' },
+    { display: '061 580 4734', tel: '+27615804734' },
   ],
-  whatsapp: { display: '061 545 6126', number: '27615456126' },
+  whatsapp: { display: '061 580 4734', number: '27615804734' },
   // Fill in street, postalCode, geo, mapUrl, hours and profiles once confirmed.
   // Google, ChatGPT, Gemini and the rest match these against the business's
   // Google Business Profile and directory listings, so they must be identical
